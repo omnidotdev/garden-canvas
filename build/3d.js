@@ -2,7 +2,7 @@
 import { jsx, jsxs } from 'react/jsx-runtime';
 import * as React from 'react';
 import React__default, { useState, useRef, useEffect, useMemo, useCallback } from 'react';
-import { u as useSyncExternalStoreExports, av as getDefaultExportFromCjs, ad as Flower, ar as Eye, as as EyeOff, ae as ExternalLink, at as relationColor, ag as isImageUrl, ah as GlyphIcon, af as SproutDialog, aj as registerLayout } from './layout-BCBxTiXf.js';
+import { u as useSyncExternalStoreExports, av as getDefaultExportFromCjs, ad as Flower, ar as Eye, as as EyeOff, ae as ExternalLink, at as relationColor, ag as SproutLogo, ah as GlyphIcon, af as SproutDialog, aj as registerLayout } from './layout-DZ_JzaN4.js';
 import * as ReactDOM from 'react-dom/client';
 
 function _extends() {
@@ -96604,7 +96604,6 @@ const Garden3D = ({
           sprouts.map((node, i) => ({ node, pos: positions[i] })).sort((a, b) => distanceToCameraSq(b.pos) - distanceToCameraSq(a.pos)).map(({ node, pos }) => {
             const data = node.data;
             const color = data.theme?.primary_color ?? "#14b8a6";
-            const icon = data.image || data.logo || "🌱";
             const comingSoon = Boolean(data.coming_soon);
             return /* @__PURE__ */ jsx("group", { position: pos, children: /* @__PURE__ */ jsx(
               Html,
@@ -96643,16 +96642,18 @@ const Garden3D = ({
                       filter: comingSoon ? "grayscale(0.55)" : void 0
                     },
                     children: [
-                      isImageUrl(data.image) ? /* @__PURE__ */ jsx(
-                        "img",
+                      /* @__PURE__ */ jsx(
+                        SproutLogo,
                         {
-                          src: data.image,
+                          src: data.image || data.logo,
+                          fallback: data.icon,
                           alt: data.label,
                           width: 28,
                           height: 28,
-                          style: { objectFit: "contain" }
+                          style: { objectFit: "contain" },
+                          renderGlyph: (glyph) => /* @__PURE__ */ jsx(GlyphIcon, { glyph, size: 28, label: data.label })
                         }
-                      ) : /* @__PURE__ */ jsx(GlyphIcon, { glyph: icon, size: 28, label: data.label }),
+                      ),
                       /* @__PURE__ */ jsx("span", { style: { fontWeight: 600 }, children: data.label }),
                       comingSoon ? /* @__PURE__ */ jsx(
                         "span",

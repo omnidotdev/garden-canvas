@@ -17532,6 +17532,7 @@ const processSubgarensRecursively = ({
             homepage_url: sprout.homepage_url,
             logo: sprout.logo,
             image: sprout.logo,
+            icon: sprout.icon,
             repo_url: sprout.repo_url,
             description: sprout.description,
             tagline: sprout.tagline,
@@ -17707,7 +17708,8 @@ const gardenToFlow = ({
           label: sprout.name,
           homepage_url: sprout.homepage_url || "",
           logo: sprout.logo || "",
-          image: sprout.logo || "https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg",
+          image: sprout.logo || sprout.icon || "https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg",
+          icon: sprout.icon,
           repo_url: sprout.repo_url || "",
           description: sprout.description || "",
           tagline: sprout.tagline,
@@ -17913,6 +17915,36 @@ const GlyphIcon = ({ glyph, size, className, label }) => {
       )
     }
   );
+};
+
+const DEFAULT_GLYPH = "🌱";
+const SproutLogo = ({
+  src,
+  fallback,
+  alt,
+  className,
+  style,
+  width,
+  height,
+  renderGlyph
+}) => {
+  const [failedSrc, setFailedSrc] = useState();
+  if (src && isImageUrl(src) && failedSrc !== src) {
+    return /* @__PURE__ */ jsx(
+      "img",
+      {
+        src,
+        alt,
+        className,
+        style,
+        width,
+        height,
+        onError: () => setFailedSrc(src)
+      }
+    );
+  }
+  const glyph = !isImageUrl(src) && src || fallback || DEFAULT_GLYPH;
+  return renderGlyph(glyph);
 };
 
 // packages/react/compose-refs/src/compose-refs.tsx
@@ -20435,14 +20467,16 @@ const SproutDialog = ({ sprout, open, onOpenChange }) => {
       sprout?.tagline && /* @__PURE__ */ jsx("p", { className: "garden:text-muted-foreground garden:text-sm garden:italic", children: sprout.tagline }),
       sprout?.description && /* @__PURE__ */ jsx(DialogDescription, { className: "garden:text-base", children: sprout.description })
     ] }),
-    sprout?.image && (isImageUrl(sprout.image) ? /* @__PURE__ */ jsx(
-      "img",
+    (sprout?.image || sprout?.icon) && /* @__PURE__ */ jsx(
+      SproutLogo,
       {
         src: sprout.image,
+        fallback: sprout.icon,
         alt: sprout.label,
-        className: "garden:h-40 garden:w-full garden:object-contain garden:p-3"
+        className: "garden:h-40 garden:w-full garden:object-contain garden:p-3",
+        renderGlyph: (glyph) => /* @__PURE__ */ jsx("div", { className: "garden:flex garden:h-32 garden:w-full garden:select-none garden:items-center garden:justify-center garden:text-7xl", children: glyph })
       }
-    ) : /* @__PURE__ */ jsx("div", { className: "garden:flex garden:h-32 garden:w-full garden:select-none garden:items-center garden:justify-center garden:text-7xl", children: sprout.image })),
+    ),
     meta.length > 0 && /* @__PURE__ */ jsx("div", { className: "garden:flex garden:flex-wrap garden:gap-2", children: meta.map(({ icon: Icon, label }) => /* @__PURE__ */ jsxs(
       "span",
       {
@@ -20505,5 +20539,5 @@ const registerLayout = (layout) => {
 const getLayout = (name) => registry.get(name);
 const listLayouts = () => [...registry.values()];
 
-export { snapPosition as $, updateAbsolutePositions as A, updateConnectionLookup as B, fitViewport as C, getNodeDimensions as D, ConnectionMode as E, createMarkerIds as F, getSmoothStepPath as G, getBezierPath as H, getEdgePosition as I, getElevatedEdgeZIndex as J, getMarkerId as K, getInternalNodesBounds as L, MarkerType as M, defaultAriaLabelConfig as N, devWarn as O, Position as P, infiniteExtent as Q, ResizeControlVariant as R, PanOnScrollMode as S, SelectionMode as T, ConnectionLineType as U, isMacOs as V, getBoundsOfRects as W, XYMinimap as X, XYResizer as Y, XYPanZoom as Z, XYDrag as _, getOverlappingArea as a, calculateNodePosition as a0, getNodesInside as a1, isInputDOMNode as a2, elementSelectionKeys as a3, isNumeric as a4, getStraightPath as a5, isEdgeVisible as a6, getConnectionStatus as a7, mergeAriaLabelConfig as a8, getEventPosition as a9, areSetsEqual as aa, getBezierEdgeCenter as ab, getDimensions as ac, Flower as ad, ExternalLink as ae, SproutDialog as af, isImageUrl as ag, GlyphIcon as ah, cn as ai, registerLayout as aj, autoLayoutElements as ak, isRelationEdge as al, hexLayout as am, GitBranch as an, getLayout as ao, findGardenByName as ap, gardenToFlow as aq, Eye as ar, EyeOff as as, relationColor as at, listLayouts as au, getDefaultExportFromCjs as av, getElementsToRemove as b, createLucideIcon as c, getViewportForBounds as d, evaluateAbsolutePosition as e, errorMessages as f, getNodesBounds as g, isNodeBase as h, isRectObject as i, isEdgeBase as j, getHostForElement as k, XYHandle as l, isMouseEvent as m, nodeToRect as n, addEdge as o, pointToRendererPoint as p, nodeHasDimensions as q, rendererPointToPoint as r, initialConnection as s, panBy as t, useSyncExternalStoreExports as u, adoptUserNodes as v, withResolvers as w, getHandlePosition as x, handleExpandParent as y, updateNodeInternals as z };
-//# sourceMappingURL=layout-BCBxTiXf.js.map
+export { snapPosition as $, updateAbsolutePositions as A, updateConnectionLookup as B, fitViewport as C, getNodeDimensions as D, ConnectionMode as E, createMarkerIds as F, getSmoothStepPath as G, getBezierPath as H, getEdgePosition as I, getElevatedEdgeZIndex as J, getMarkerId as K, getInternalNodesBounds as L, MarkerType as M, defaultAriaLabelConfig as N, devWarn as O, Position as P, infiniteExtent as Q, ResizeControlVariant as R, PanOnScrollMode as S, SelectionMode as T, ConnectionLineType as U, isMacOs as V, getBoundsOfRects as W, XYMinimap as X, XYResizer as Y, XYPanZoom as Z, XYDrag as _, getOverlappingArea as a, calculateNodePosition as a0, getNodesInside as a1, isInputDOMNode as a2, elementSelectionKeys as a3, isNumeric as a4, getStraightPath as a5, isEdgeVisible as a6, getConnectionStatus as a7, mergeAriaLabelConfig as a8, getEventPosition as a9, areSetsEqual as aa, getBezierEdgeCenter as ab, getDimensions as ac, Flower as ad, ExternalLink as ae, SproutDialog as af, SproutLogo as ag, GlyphIcon as ah, cn as ai, registerLayout as aj, autoLayoutElements as ak, isRelationEdge as al, hexLayout as am, GitBranch as an, getLayout as ao, findGardenByName as ap, gardenToFlow as aq, Eye as ar, EyeOff as as, relationColor as at, listLayouts as au, getDefaultExportFromCjs as av, getElementsToRemove as b, createLucideIcon as c, getViewportForBounds as d, evaluateAbsolutePosition as e, errorMessages as f, getNodesBounds as g, isNodeBase as h, isRectObject as i, isEdgeBase as j, getHostForElement as k, XYHandle as l, isMouseEvent as m, nodeToRect as n, addEdge as o, pointToRendererPoint as p, nodeHasDimensions as q, rendererPointToPoint as r, initialConnection as s, panBy as t, useSyncExternalStoreExports as u, adoptUserNodes as v, withResolvers as w, getHandlePosition as x, handleExpandParent as y, updateNodeInternals as z };
+//# sourceMappingURL=layout-DZ_JzaN4.js.map

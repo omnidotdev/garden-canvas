@@ -8,9 +8,10 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { isImageUrl, relationColor } from "../../lib/utils";
+import { relationColor } from "../../lib/utils";
 import { GlyphIcon } from "../GlyphIcon";
 import { SproutDialog } from "../SproutDialog";
+import { SproutLogo } from "../SproutLogo";
 
 import type { GardenRendererProps } from "../../lib/plugins/layout";
 import type { NodeData } from "../nodes";
@@ -49,6 +50,8 @@ type SproutData = {
   description?: string;
   image?: string;
   logo?: string;
+  /** Emoji shown when there is no image logo or it fails to load */
+  icon?: string;
   homepage_url?: string;
   theme?: { primary_color?: string | null } | null;
   coming_soon?: boolean;
@@ -303,7 +306,6 @@ const Garden3D = ({
           .map(({ node, pos }) => {
             const data = node.data as SproutData;
             const color = data.theme?.primary_color ?? "#14b8a6";
-            const icon = data.image || data.logo || "🌱";
             const comingSoon = Boolean(data.coming_soon);
             return (
               <group key={node.id} position={pos}>
@@ -352,17 +354,17 @@ const Garden3D = ({
                       filter: comingSoon ? "grayscale(0.55)" : undefined,
                     }}
                   >
-                    {isImageUrl(data.image) ? (
-                      <img
-                        src={data.image}
-                        alt={data.label}
-                        width={28}
-                        height={28}
-                        style={{ objectFit: "contain" }}
-                      />
-                    ) : (
-                      <GlyphIcon glyph={icon} size={28} label={data.label} />
-                    )}
+                    <SproutLogo
+                      src={data.image || data.logo}
+                      fallback={data.icon}
+                      alt={data.label}
+                      width={28}
+                      height={28}
+                      style={{ objectFit: "contain" }}
+                      renderGlyph={(glyph) => (
+                        <GlyphIcon glyph={glyph} size={28} label={data.label} />
+                      )}
+                    />
                     <span style={{ fontWeight: 600 }}>{data.label}</span>
                     {comingSoon ? (
                       <span

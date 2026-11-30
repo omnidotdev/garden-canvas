@@ -4,6 +4,10 @@ export interface NodeData {
     description?: string;
     /** Short marketing tagline shown above the description. */
     tagline?: string;
+    /**
+     * Icon. On a sprout, an emoji shown when it has no image logo or its logo
+     * image fails to load.
+     */
     icon?: string;
     icon_color?: string;
     image?: string;
