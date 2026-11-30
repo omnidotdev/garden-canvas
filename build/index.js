@@ -1,8 +1,8 @@
 "use client";
 import { jsx, jsxs, Fragment } from 'react/jsx-runtime';
 import React__default, { useState, createContext, useCallback, useMemo, memo, forwardRef, useContext, useRef, useEffect, useLayoutEffect } from 'react';
-import { c as createLucideIcon, u as useSyncExternalStoreExports, w as withResolvers, g as getNodesBounds, i as isRectObject, a as getOverlappingArea, n as nodeToRect, b as getElementsToRemove, r as rendererPointToPoint, p as pointToRendererPoint, d as getViewportForBounds, e as evaluateAbsolutePosition, X as XYMinimap, f as errorMessages, h as isNodeBase, j as isEdgeBase, P as Position, k as getHostForElement, l as XYHandle, m as isMouseEvent, o as addEdge, q as nodeHasDimensions, M as MarkerType, s as initialConnection, t as panBy, v as adoptUserNodes, x as getHandlePosition, y as handleExpandParent, z as updateNodeInternals, A as updateAbsolutePositions, B as updateConnectionLookup, C as fitViewport, D as getNodeDimensions, R as ResizeControlVariant, E as ConnectionMode, F as createMarkerIds, G as getSmoothStepPath, H as getBezierPath, I as getEdgePosition, J as getElevatedEdgeZIndex, K as getMarkerId, L as getInternalNodesBounds, N as defaultAriaLabelConfig, O as devWarn, Q as infiniteExtent, S as PanOnScrollMode, T as SelectionMode, U as ConnectionLineType, V as isMacOs, W as getBoundsOfRects, Y as XYResizer, Z as XYPanZoom, _ as XYDrag, $ as snapPosition, a0 as calculateNodePosition, a1 as getNodesInside, a2 as isInputDOMNode, a3 as elementSelectionKeys, a4 as isNumeric, a5 as getStraightPath, a6 as isEdgeVisible, a7 as getConnectionStatus, a8 as mergeAriaLabelConfig, a9 as getEventPosition, aa as areSetsEqual, ab as getBezierEdgeCenter, ac as getDimensions, ad as Flower, ae as ExternalLink, af as SproutDialog, ag as isImageUrl, ah as GlyphIcon, ai as cn, aj as registerLayout, ak as autoLayoutElements, al as isRelationEdge, am as hexLayout, an as GitBranch, ao as getLayout, ap as findGardenByName, aq as gardenToFlow, ar as Eye, as as EyeOff, at as relationColor } from './layout-BCBxTiXf.js';
-export { au as listLayouts } from './layout-BCBxTiXf.js';
+import { c as createLucideIcon, u as useSyncExternalStoreExports, w as withResolvers, g as getNodesBounds, i as isRectObject, a as getOverlappingArea, n as nodeToRect, b as getElementsToRemove, r as rendererPointToPoint, p as pointToRendererPoint, d as getViewportForBounds, e as evaluateAbsolutePosition, X as XYMinimap, f as errorMessages, h as isNodeBase, j as isEdgeBase, P as Position, k as getHostForElement, l as XYHandle, m as isMouseEvent, o as addEdge, q as nodeHasDimensions, M as MarkerType, s as initialConnection, t as panBy, v as adoptUserNodes, x as getHandlePosition, y as handleExpandParent, z as updateNodeInternals, A as updateAbsolutePositions, B as updateConnectionLookup, C as fitViewport, D as getNodeDimensions, R as ResizeControlVariant, E as ConnectionMode, F as createMarkerIds, G as getSmoothStepPath, H as getBezierPath, I as getEdgePosition, J as getElevatedEdgeZIndex, K as getMarkerId, L as getInternalNodesBounds, N as defaultAriaLabelConfig, O as devWarn, Q as infiniteExtent, S as PanOnScrollMode, T as SelectionMode, U as ConnectionLineType, V as isMacOs, W as getBoundsOfRects, Y as XYResizer, Z as XYPanZoom, _ as XYDrag, $ as snapPosition, a0 as calculateNodePosition, a1 as getNodesInside, a2 as isInputDOMNode, a3 as elementSelectionKeys, a4 as isNumeric, a5 as getStraightPath, a6 as isEdgeVisible, a7 as getConnectionStatus, a8 as mergeAriaLabelConfig, a9 as getEventPosition, aa as areSetsEqual, ab as getBezierEdgeCenter, ac as getDimensions, ad as Flower, ae as ExternalLink, af as SproutDialog, ag as SproutLogo, ah as GlyphIcon, ai as cn, aj as registerLayout, ak as autoLayoutElements, al as isRelationEdge, am as hexLayout, an as GitBranch, ao as getLayout, ap as findGardenByName, aq as gardenToFlow, ar as Eye, as as EyeOff, at as relationColor } from './layout-DZ_JzaN4.js';
+export { au as listLayouts } from './layout-DZ_JzaN4.js';
 import 'react-dom';
 
 /**
@@ -4548,17 +4548,18 @@ const productColor = (data) => data.theme?.primary_color || `hsl(${hashHue(data.
 const BentoTile = ({ data, size, onOpen }) => {
   const comingSoon = Boolean(data.coming_soon);
   const color = productColor(data);
-  const glyph = data.image || data.logo || data.icon || "🌱";
   const teaser = data.tagline || data.description;
-  const preview = isImageUrl(data.image) ? /* @__PURE__ */ jsx(
-    "img",
+  const preview = /* @__PURE__ */ jsx(
+    SproutLogo,
     {
-      src: data.image,
+      src: data.image || data.logo,
+      fallback: data.icon,
       alt: data.label,
       className: "garden:object-contain",
-      style: { height: "62%", width: "62%", maxHeight: "8rem" }
+      style: { height: "62%", width: "62%", maxHeight: "8rem" },
+      renderGlyph: (glyph) => /* @__PURE__ */ jsx(GlyphIcon, { glyph, size: ICON_SIZE[size], label: data.label })
     }
-  ) : /* @__PURE__ */ jsx(GlyphIcon, { glyph, size: ICON_SIZE[size], label: data.label });
+  );
   const content = /* @__PURE__ */ jsxs(Fragment, { children: [
     /* @__PURE__ */ jsxs(
       "div",
@@ -5020,7 +5021,7 @@ const SproutNode = ({ data }) => {
   const hasBottomSources = data.sourceConnections && data.sourceConnections.length > 0;
   const primaryColor = data.theme?.primary_color || "var(--garden-garden)";
   const comingSoon = Boolean(data.coming_soon);
-  const glyph = data.image || data.logo || "🌱";
+  const logo = data.image || data.logo;
   if (data.hex) {
     return /* @__PURE__ */ jsxs("div", { className: "garden:relative", children: [
       hasTopTargets && /* @__PURE__ */ jsx(
@@ -5063,14 +5064,16 @@ const SproutNode = ({ data }) => {
               style: { clipPath: HEX_CLIP },
               children: [
                 comingSoon && /* @__PURE__ */ jsx(ComingSoonBadge, {}),
-                isImageUrl(data.image) ? /* @__PURE__ */ jsx(
-                  "img",
+                /* @__PURE__ */ jsx(
+                  SproutLogo,
                   {
-                    src: data.image,
+                    src: logo,
+                    fallback: data.icon,
                     alt: data.label,
-                    className: "garden:h-12 garden:w-12 garden:object-contain"
+                    className: "garden:h-12 garden:w-12 garden:object-contain",
+                    renderGlyph: (glyph) => /* @__PURE__ */ jsx(GlyphIcon, { glyph, size: 44, label: data.label })
                   }
-                ) : /* @__PURE__ */ jsx(GlyphIcon, { glyph, size: 44, label: data.label }),
+                ),
                 /* @__PURE__ */ jsx("h3", { className: "garden:line-clamp-2 garden:px-2 garden:font-medium garden:text-foreground garden:text-xs", children: data.label }),
                 (data.tagline || data.description) && /* @__PURE__ */ jsx("p", { className: "garden:line-clamp-2 garden:max-w-[8rem] garden:text-[10px] garden:text-foreground/60 garden:leading-tight", children: data.tagline || data.description })
               ]
@@ -5111,14 +5114,16 @@ const SproutNode = ({ data }) => {
           ),
           comingSoon && /* @__PURE__ */ jsx(ComingSoonBadge, { className: "garden:absolute garden:top-2 garden:right-2 garden:z-10" }),
           /* @__PURE__ */ jsxs("div", { className: "garden:relative", children: [
-            isImageUrl(data.image) ? /* @__PURE__ */ jsx(
-              "img",
+            /* @__PURE__ */ jsx(
+              SproutLogo,
               {
-                src: data.image,
+                src: logo,
+                fallback: data.icon,
                 alt: data.label,
-                className: "garden:h-28 garden:w-full garden:object-contain garden:p-5"
+                className: "garden:h-28 garden:w-full garden:object-contain garden:p-5",
+                renderGlyph: (glyph) => /* @__PURE__ */ jsx("div", { className: "garden:flex garden:h-28 garden:w-full garden:items-center garden:justify-center", children: /* @__PURE__ */ jsx(GlyphIcon, { glyph, size: 64, label: data.label }) })
               }
-            ) : /* @__PURE__ */ jsx("div", { className: "garden:flex garden:h-28 garden:w-full garden:items-center garden:justify-center", children: /* @__PURE__ */ jsx(GlyphIcon, { glyph, size: 64, label: data.label }) }),
+            ),
             /* @__PURE__ */ jsxs("div", { className: "garden:bg-muted/60 garden:pt-4 garden:dark:bg-muted/20", children: [
               /* @__PURE__ */ jsxs("div", { className: "garden:px-4", children: [
                 /* @__PURE__ */ jsx("h3", { className: "garden:font-medium garden:text-foreground", children: data.label }),

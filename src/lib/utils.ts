@@ -401,6 +401,7 @@ const processSubgarensRecursively = ({
             homepage_url: sprout.homepage_url,
             logo: sprout.logo,
             image: sprout.logo,
+            icon: sprout.icon,
             repo_url: sprout.repo_url,
             description: sprout.description,
             tagline: sprout.tagline,
@@ -622,7 +623,9 @@ export const gardenToFlow = ({
           logo: sprout.logo || "",
           image:
             sprout.logo ||
+            sprout.icon ||
             "https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg",
+          icon: sprout.icon,
           repo_url: sprout.repo_url || "",
           description: sprout.description || "",
           tagline: sprout.tagline,

@@ -1,9 +1,10 @@
 import { ExternalLinkIcon, FlowerIcon } from "lucide-react";
 import { useMemo, useState } from "react";
 
-import { cn, isImageUrl } from "../../lib/utils";
+import { cn } from "../../lib/utils";
 import { GlyphIcon } from "../GlyphIcon";
 import { SproutDialog } from "../SproutDialog";
+import { SproutLogo } from "../SproutLogo";
 
 import type { CSSProperties } from "react";
 import type { GardenRendererProps } from "../../lib/plugins/layout";
@@ -86,20 +87,21 @@ interface BentoTileProps {
 const BentoTile = ({ data, size, onOpen }: BentoTileProps) => {
   const comingSoon = Boolean(data.coming_soon);
   const color = productColor(data);
-  const glyph = data.image || data.logo || data.icon || "🌱";
   const teaser = data.tagline || data.description;
 
   // The preview glyph: a real product image if the catalog carries one,
-  // otherwise the emoji/logo rendered by GlyphIcon
-  const preview = isImageUrl(data.image) ? (
-    <img
-      src={data.image}
+  // otherwise (or if it fails to load) the emoji rendered by GlyphIcon
+  const preview = (
+    <SproutLogo
+      src={data.image || data.logo}
+      fallback={data.icon}
       alt={data.label}
       className="garden:object-contain"
       style={{ height: "62%", width: "62%", maxHeight: "8rem" }}
+      renderGlyph={(glyph) => (
+        <GlyphIcon glyph={glyph} size={ICON_SIZE[size]} label={data.label} />
+      )}
     />
-  ) : (
-    <GlyphIcon glyph={glyph} size={ICON_SIZE[size]} label={data.label} />
   );
 
   const content = (

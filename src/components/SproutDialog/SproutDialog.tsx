@@ -7,7 +7,7 @@ import {
   ServerIcon,
 } from "lucide-react";
 
-import { isImageUrl } from "../../lib/utils";
+import { SproutLogo } from "../SproutLogo";
 import { Button } from "../ui/button";
 import {
   Dialog,
@@ -76,18 +76,19 @@ const SproutDialog = ({ sprout, open, onOpenChange }: SproutDialogProps) => {
           )}
         </DialogHeader>
 
-        {sprout?.image &&
-          (isImageUrl(sprout.image) ? (
-            <img
-              src={sprout.image}
-              alt={sprout.label}
-              className="garden:h-40 garden:w-full garden:object-contain garden:p-3"
-            />
-          ) : (
-            <div className="garden:flex garden:h-32 garden:w-full garden:select-none garden:items-center garden:justify-center garden:text-7xl">
-              {sprout.image}
-            </div>
-          ))}
+        {(sprout?.image || sprout?.icon) && (
+          <SproutLogo
+            src={sprout.image}
+            fallback={sprout.icon}
+            alt={sprout.label}
+            className="garden:h-40 garden:w-full garden:object-contain garden:p-3"
+            renderGlyph={(glyph) => (
+              <div className="garden:flex garden:h-32 garden:w-full garden:select-none garden:items-center garden:justify-center garden:text-7xl">
+                {glyph}
+              </div>
+            )}
+          />
+        )}
 
         {meta.length > 0 && (
           <div className="garden:flex garden:flex-wrap garden:gap-2">

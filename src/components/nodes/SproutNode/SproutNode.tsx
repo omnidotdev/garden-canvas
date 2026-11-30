@@ -1,8 +1,9 @@
 import { Handle, Position } from "@xyflow/react";
 import { ClockIcon, ExternalLinkIcon, GitBranchIcon } from "lucide-react";
 
-import { cn, isImageUrl } from "../../../lib/utils";
+import { cn } from "../../../lib/utils";
 import { GlyphIcon } from "../../GlyphIcon";
+import { SproutLogo } from "../../SproutLogo";
 
 import type { NodeProps } from "..";
 
@@ -37,7 +38,7 @@ const SproutNode = ({ data }: NodeProps) => {
   // without call-to-action buttons or hover affordances.
   const comingSoon = Boolean(data.coming_soon);
 
-  const glyph = data.image || data.logo || "🌱";
+  const logo = data.image || data.logo;
 
   // Beehive mode: render the product as a hexagonal cell (icon + name).
   if (data.hex) {
@@ -95,15 +96,15 @@ const SproutNode = ({ data }: NodeProps) => {
                 floats in the seam outside the cell. In flow it also sits low
                 enough that the sloped edges have opened up to full width. */}
             {comingSoon && <ComingSoonBadge />}
-            {isImageUrl(data.image) ? (
-              <img
-                src={data.image}
-                alt={data.label}
-                className="garden:h-12 garden:w-12 garden:object-contain"
-              />
-            ) : (
-              <GlyphIcon glyph={glyph} size={44} label={data.label} />
-            )}
+            <SproutLogo
+              src={logo}
+              fallback={data.icon}
+              alt={data.label}
+              className="garden:h-12 garden:w-12 garden:object-contain"
+              renderGlyph={(glyph) => (
+                <GlyphIcon glyph={glyph} size={44} label={data.label} />
+              )}
+            />
             <h3 className="garden:line-clamp-2 garden:px-2 garden:font-medium garden:text-foreground garden:text-xs">
               {data.label}
             </h3>
@@ -157,17 +158,17 @@ const SproutNode = ({ data }: NodeProps) => {
       )}
 
       <div className="garden:relative">
-        {isImageUrl(data.image) ? (
-          <img
-            src={data.image}
-            alt={data.label}
-            className="garden:h-28 garden:w-full garden:object-contain garden:p-5"
-          />
-        ) : (
-          <div className="garden:flex garden:h-28 garden:w-full garden:items-center garden:justify-center">
-            <GlyphIcon glyph={glyph} size={64} label={data.label} />
-          </div>
-        )}
+        <SproutLogo
+          src={logo}
+          fallback={data.icon}
+          alt={data.label}
+          className="garden:h-28 garden:w-full garden:object-contain garden:p-5"
+          renderGlyph={(glyph) => (
+            <div className="garden:flex garden:h-28 garden:w-full garden:items-center garden:justify-center">
+              <GlyphIcon glyph={glyph} size={64} label={data.label} />
+            </div>
+          )}
+        />
         <div className="garden:bg-muted/60 garden:pt-4 garden:dark:bg-muted/20">
           <div className="garden:px-4">
             <h3 className="garden:font-medium garden:text-foreground">
